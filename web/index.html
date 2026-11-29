@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeatDesk - Bus Booking</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="logo">SeatDesk</div>
+        <div class="nav-text">Intercity Bus Booking</div>
+    </nav>
+
+    <main class="container">
+
+        <!-- Login Section -->
+        <section class="login-section">
+            <h2>Passenger Login</h2>
+
+            <form id="login-form">
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input
+                        type="email"
+                        id="email"
+                        placeholder="Enter your email"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input
+                        type="password"
+                        id="password"
+                        placeholder="Enter your password"
+                        required
+                    >
+                </div>
+
+                <button type="submit">Login</button>
+
+            </form>
+        </section>
+
+        <!-- Trip Search Section -->
+        <section class="search-section">
+            <h2>Find Your Bus</h2>
+
+            <form id="search-form">
+
+                <div class="form-group">
+                    <label for="origin">From</label>
+                    <input
+                        type="text"
+                        id="origin"
+                        placeholder="Enter origin"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">To</label>
+                    <input
+                        type="text"
+                        id="destination"
+                        placeholder="Enter destination"
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="max-fare">Maximum Fare (INR)</label>
+                    <input
+                        type="text"
+                        id="max-fare"
+                        placeholder="Enter maximum fare"
+                    >
+                </div>
+
+                <button type="submit">Search Buses</button>
+
+            </form>
+        </section>
+
+        <!-- Feedback Message -->
+        <p id="message"></p>
+
+        <!-- Available Trips -->
+        <section class="trips-section">
+            <h2>Available Trips</h2>
+
+            <div id="trip-list"></div>
+
+        </section>
+
+    </main>
+
+    <!-- JavaScript Files -->
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+
+</body>
+</html>

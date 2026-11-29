@@ -1,0 +1,229 @@
+
+/* ==============================
+   SeatDesk - Main Stylesheet
+   Professional Booking Interface
+================================= */
+
+/* Global Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Page */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: #F4F6F8;
+    color: #263238;
+    line-height: 1.6;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background-color: #1E3A5F;
+    color: #FFFFFF;
+    padding: 16px 7%;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: 0.3px;
+}
+
+.nav-text {
+    font-size: 14px;
+    color: #E2EAF2;
+}
+
+/* Main Container */
+.container {
+    width: 86%;
+    max-width: 1200px;
+    margin: 35px auto;
+}
+
+/* Common Section Styling */
+.login-section,
+.search-section,
+.trips-section {
+    background-color: #FFFFFF;
+    border: 1px solid #E1E6EB;
+    border-radius: 6px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: 20px;
+    font-weight: 600;
+    color: #1E3A5F;
+    margin-bottom: 20px;
+}
+
+/* Forms */
+#login-form,
+#search-form {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 18px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 180px;
+}
+
+.form-group label {
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 7px;
+    color: #37474F;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid #CDD5DD;
+    border-radius: 4px;
+    font-size: 14px;
+    outline: none;
+    background-color: #FFFFFF;
+}
+
+.form-group input:focus {
+    border-color: #315F91;
+    box-shadow: 0 0 0 2px rgba(49, 95, 145, 0.12);
+}
+
+/* Buttons */
+button {
+    padding: 11px 22px;
+    border: none;
+    border-radius: 4px;
+    background-color: #24558A;
+    color: #FFFFFF;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+button:hover {
+    background-color: #193F69;
+}
+
+button:focus-visible {
+    outline: 2px solid #24558A;
+    outline-offset: 3px;
+}
+
+/* Feedback Message */
+#message {
+    min-height: 24px;
+    margin: 10px 2px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #24558A;
+}
+
+/* Trip Results Grid */
+#trip-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+/* Individual Trip Card */
+.trip-card {
+    background-color: #FFFFFF;
+    border: 1px solid #DDE3E9;
+    border-radius: 6px;
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.trip-card h3 {
+    font-size: 17px;
+    color: #1E3A5F;
+    font-weight: 600;
+}
+
+.trip-card p {
+    font-size: 14px;
+    color: #52616B;
+}
+
+.trip-card .book-btn {
+    margin-top: auto;
+    width: 100%;
+}
+
+/* Empty Search Results */
+.empty {
+    grid-column: 1 / -1;
+    padding: 25px;
+    text-align: center;
+    color: #667580;
+    background-color: #F8FAFC;
+    border: 1px solid #E1E6EB;
+    border-radius: 4px;
+}
+
+/* Responsive Layout */
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 14px 5%;
+    }
+
+    .container {
+        width: 92%;
+        margin: 22px auto;
+    }
+
+    #login-form,
+    #search-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .form-group {
+        width: 100%;
+    }
+
+    #login-form button,
+    #search-form button {
+        width: 100%;
+    }
+
+    .login-section,
+    .search-section,
+    .trips-section {
+        padding: 18px;
+    }
+}
+
+@media (max-width: 480px) {
+
+    .logo {
+        font-size: 20px;
+    }
+
+    .nav-text {
+        font-size: 12px;
+    }
+
+    #trip-list {
+        grid-template-columns: 1fr;
+    }
+}
