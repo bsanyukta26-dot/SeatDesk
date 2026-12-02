@@ -8,6 +8,7 @@ from db import get_db
 from models import Trip,Route,Booking
 from seed_data import DESK_NOW
 from schemas import TripResponse,TripPageResponse
+from algo import merge_sorted
 
 logging.basicConfig(level=logging.INFO)
 
@@ -181,3 +182,55 @@ def get_trip(
         fare_inr=trip.fare_inr,
         seats_left=seats_left,
     )
+
+@app.get("/routes/{route_id}/timetable")
+def get_route_timetable(
+    route_id: int,
+    operator_a: str,
+    operator_b: str,
+    db: Session = Depends(get_db),
+):
+    route = db.query(Route).filter(Route.id == route_id).first()
+
+    if route is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Route not found"
+        )
+
+    trips_a = (
+        db.query(Trip)
+        .filter(
+            Trip.route_id == route_id,
+            Trip.operator == operator_a,
+            Trip.departure_at >= DESK_NOW
+        )
+        .order_by(Trip.departure_at.asc())
+        .all()
+    )
+
+    trips_b = (
+        db.query(Trip)
+        .filter(
+            Trip.route_id == route_id,
+            Trip.operator == operator_b,
+            Trip.departure_at >= DESK_NOW
+        )
+        .order_by(Trip.departure_at.asc())
+        .all()
+    )
+
+    merged_trips = merge_sorted(
+        trips_a,
+        trips_b,
+        key=lambda trip: trip.departure_at
+    )
+
+    return [
+        {
+            "trip_id": trip.id,
+            "operator": trip.operator,
+            "departure_at": trip.departure_at,
+        }
+        for trip in merged_trips
+    ]
