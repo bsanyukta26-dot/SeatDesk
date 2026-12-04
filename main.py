@@ -7,8 +7,9 @@ from sqlalchemy.orm import Session
 from db import get_db
 from models import Trip,Route,Booking
 from seed_data import DESK_NOW
-from schemas import TripResponse,TripPageResponse
+from schemas import AISearchRequest, AISearchResponse, TripResponse, TripPageResponse
 from algo import merge_sorted
+from llm_client import extract_trip_query, LLMResponseError
 
 logging.basicConfig(level=logging.INFO)
 
@@ -234,3 +235,79 @@ def get_route_timetable(
         }
         for trip in merged_trips
     ]
+
+@app.post("/ai/search", response_model=AISearchResponse)
+def ai_trip_search(
+    request: AISearchRequest,
+    db: Session = Depends(get_db)
+):
+    # Parse the natural-language query
+    try:
+        parsed = extract_trip_query(request.query)
+    except LLMResponseError as exc:
+        raise HTTPException(
+            status_code=502,
+            detail=str(exc)
+        )
+
+    # Start with future trips
+    query = (
+        db.query(Trip, Route)
+        .join(Route, Trip.route_id == Route.id)
+        .filter(Trip.departure_at >= DESK_NOW)
+    )
+
+    # Apply extracted filters
+    if parsed.origin:
+        query = query.filter(Route.origin.ilike(parsed.origin))
+
+    if parsed.destination:
+        query = query.filter(Route.destination.ilike(parsed.destination))
+
+    if parsed.max_fare_inr is not None:
+        query = query.filter(Trip.fare_inr <= parsed.max_fare_inr)
+
+    if parsed.bus_type:
+        query = query.filter(Trip.bus_type.ilike(parsed.bus_type))
+
+    # Count all matching trips before limiting results
+    total = query.count()
+
+    # Return the first five matching trips
+    results = query.order_by(Trip.id.asc()).limit(5).all()
+
+    trips = []
+
+    for trip, route in results:
+        booked_seats = (
+            db.query(Booking)
+            .filter(
+                Booking.trip_id == trip.id,
+                Booking.status.in_(
+                    ["held", "confirmed", "boarded", "completed"]
+                )
+            )
+            .with_entities(Booking.seats)
+            .all()
+        )
+
+        seats_used = sum(row[0] for row in booked_seats)
+
+        trips.append(
+            TripResponse(
+                id=trip.id,
+                origin=route.origin,
+                destination=route.destination,
+                operator=trip.operator,
+                departure_at=str(trip.departure_at),
+                bus_type=trip.bus_type,
+                fare_inr=trip.fare_inr,
+                seats_left=trip.total_seats - seats_used
+            )
+        )
+
+    return AISearchResponse(
+        parsed=parsed,
+        total=total,
+        trips=trips
+    )
