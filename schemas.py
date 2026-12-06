@@ -1,6 +1,6 @@
 
 from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import List, Optional, Dict
 
 
 # -------------------------
@@ -116,3 +116,9 @@ class AISearchResponse(BaseModel):
 class ReleaseStaleHoldsResponse(BaseModel):
     released: int
     booking_ids: List[int]
+
+class OperatorSummaryResponse(BaseModel):
+    revenue_inr: int
+    bookings_by_status: Dict[str, int]
+    busiest_route: Optional[str]
+    busiest_route_seats: int
