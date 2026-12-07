@@ -1,6 +1,6 @@
 
 from pydantic import BaseModel, Field
-from typing import List, Optional
+from typing import List, Optional, Dict
 
 
 # -------------------------
@@ -119,6 +119,6 @@ class ReleaseStaleHoldsResponse(BaseModel):
 
 class OperatorSummaryResponse(BaseModel):
     revenue_inr: int
-    bookings_by_status: dict
+    bookings_by_status: Dict[str, int]
     busiest_route: Optional[str] = None
     busiest_route_seats: int
