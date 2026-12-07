@@ -120,5 +120,5 @@ class ReleaseStaleHoldsResponse(BaseModel):
 class OperatorSummaryResponse(BaseModel):
     revenue_inr: int
     bookings_by_status: Dict[str, int]
-    busiest_route: Optional[str]
+    busiest_route: Optional[str] = None
     busiest_route_seats: int
