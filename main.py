@@ -7,9 +7,13 @@ from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import func
 from sqlalchemy.orm import Session
 from db import get_db
-from models import Trip,Route,Booking,Ledger
+from models import Trip,Route,Booking,Ledger,User
 from seed_data import DESK_NOW
 from schemas import (
+    RegisterRequest,
+    LoginRequest,
+    TokenResponse,
+    UserResponse,
     AISearchRequest,
     AISearchResponse,
     BookingCreate,
@@ -22,7 +26,13 @@ from schemas import (
     TripResponse,
     TripPageResponse,
 )
-from security import require_roles
+from security import (
+    require_roles,
+    hash_password,
+    verify_password,
+    create_access_token,
+    get_current_user,
+)
 from algo import merge_sorted,cosine_similarity
 from llm_client import extract_trip_query, LLMResponseError
 from mock_llm import mock_embed
@@ -64,6 +74,87 @@ async def process_time_middleware(request: Request, call_next):
 @app.get("/health")
 def health_check():
     return {"status" : "ok"}
+
+@app.post(
+    "/auth/register",
+    response_model=TokenResponse,
+    status_code=201,
+)
+def register_user(
+    request: RegisterRequest,
+    db: Session = Depends(get_db),
+):
+    # Check whether the email is already registered.
+    existing_user = db.query(User).filter(
+        User.email == request.email
+    ).first()
+
+    if existing_user:
+        raise HTTPException(
+            status_code=400,
+            detail="Email already registered",
+        )
+
+    # Bcrypt supports a maximum password length of 72 bytes.
+    if len(request.password.encode("utf-8")) > 72:
+        raise HTTPException(
+            status_code=422,
+            detail="Password cannot exceed 72 bytes",
+        )
+
+    # Create a new passenger account.
+    new_user = User(
+        email=request.email,
+        full_name=request.full_name,
+        password_hash=hash_password(request.password),
+        role="passenger",
+    )
+
+    db.add(new_user)
+    db.commit()
+    db.refresh(new_user)
+
+    # Return an access token after successful registration.
+    access_token = create_access_token(new_user)
+
+    return TokenResponse(access_token=access_token)
+
+@app.post("/auth/login", response_model=TokenResponse)
+def login_user(
+    request: LoginRequest,
+    db: Session = Depends(get_db),
+):
+    # Find the user by email.
+    user = db.query(User).filter(
+        User.email == request.email
+    ).first()
+
+    # Return the same error for an unknown email or incorrect password.
+    if user is None or not verify_password(
+        request.password,
+        user.password_hash,
+    ):
+        raise HTTPException(
+            status_code=401,
+            detail="Wrong email or password",
+            headers={"WWW-Authenticate": "Bearer"},
+        )
+
+    # Generate an access token after successful login.
+    access_token = create_access_token(user)
+
+    return TokenResponse(access_token=access_token)
+
+@app.get("/auth/me", response_model=UserResponse)
+def get_me(
+    current_user: User = Depends(get_current_user),
+):
+    return UserResponse(
+        id=current_user.id,
+        email=current_user.email,
+        full_name=current_user.full_name,
+        role=current_user.role,
+    )
 
 @app.get("/trips", response_model = TripPageResponse)
 def get_trips(
