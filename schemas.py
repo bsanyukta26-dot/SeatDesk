@@ -116,3 +116,9 @@ class AISearchResponse(BaseModel):
 class ReleaseStaleHoldsResponse(BaseModel):
     released: int
     booking_ids: List[int]
+
+class OperatorSummaryResponse(BaseModel):
+    revenue_inr: int
+    bookings_by_status: dict
+    busiest_route: Optional[str] = None
+    busiest_route_seats: int
