@@ -1,0 +1,10 @@
+python==3.8.10
+fastapi==0.115.8
+starlette==0.44.0
+SQLAlchemy==2.0.58
+pydantic==2.10.6
+bcrypt==4.0.1
+PyJWT==2.8.0
+python-dotenv==1.0.1
+uvicorn==0.33.0
+httpx==0.28.1
