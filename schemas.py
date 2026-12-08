@@ -1,5 +1,5 @@
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, ConfigDict
 from typing import List, Optional, Dict
 
 
@@ -62,6 +62,7 @@ class BookingCreate(BaseModel):
 
 
 class BookingResponse(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
     id: int
     trip_id: int
     passenger_id: int
