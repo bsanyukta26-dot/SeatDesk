@@ -3,6 +3,8 @@
    SeatDesk - Frontend Application
 ================================= */
 
+let bookingConfirmationActive = false;
+
 // Get required HTML elements
 const loginForm = document.getElementById("login-form");
 const searchForm = document.getElementById("search-form");
@@ -25,20 +27,16 @@ function showMessage(text) {
 
 function displayTrips(trips) {
 
-    // Clear previous results
     tripList.textContent = "";
 
-    // Show message if no trips are available
     if (trips.length === 0) {
         const emptyMessage = document.createElement("p");
         emptyMessage.className = "empty";
         emptyMessage.textContent = "No trips found";
-
         tripList.appendChild(emptyMessage);
         return;
     }
 
-    // Create a card for every trip
     trips.forEach(trip => {
 
         const card = document.createElement("article");
@@ -57,19 +55,17 @@ function displayTrips(trips) {
             "Departure: " + trip.departure_at;
 
         const fare = document.createElement("p");
-        fare.textContent =
-            "INR " + trip.fare_inr;
+        fare.textContent = "INR " + trip.fare_inr;
 
         const seats = document.createElement("p");
-        seats.textContent =
-            trip.seats_left + " seats left";
+        seats.textContent = trip.seats_left + " seats left";
 
         const bookButton = document.createElement("button");
+        bookButton.type = "button";
         bookButton.className = "book-btn";
         bookButton.textContent = "Book Seat";
         bookButton.setAttribute("data-trip-id", trip.id);
 
-        // Add elements to the card
         card.appendChild(heading);
         card.appendChild(operator);
         card.appendChild(departure);
@@ -77,7 +73,6 @@ function displayTrips(trips) {
         card.appendChild(seats);
         card.appendChild(bookButton);
 
-        // Add card to the page
         tripList.appendChild(card);
     });
 }
@@ -96,25 +91,25 @@ function loadTrips(preserveMessage = false) {
     };
 
     fetchTrips(filters)
-
         .then(data => {
 
             displayTrips(data.items);
 
-            // Keep the booking confirmation message
-            // when refreshing results after booking
-            if (!preserveMessage) {
+            if (!preserveMessage && !bookingConfirmationActive) {
                 showMessage(data.total + " trips found");
             }
 
         })
-
         .catch(error => {
 
-            if (error.status === undefined) {
-                showMessage("Could not reach SeatDesk.");
-            } else {
-                showMessage(error.message);
+            if (!preserveMessage && !bookingConfirmationActive) {
+
+                if (error.status === undefined) {
+                    showMessage("Could not reach SeatDesk");
+                } else {
+                    showMessage(error.message);
+                }
+
             }
 
         });
@@ -132,7 +127,6 @@ searchForm.addEventListener("submit", function(event) {
     const maxFare =
         document.getElementById("max-fare").value.trim();
 
-    // Validate maximum fare
     if (
         maxFare !== "" &&
         (!/^\d+$/.test(maxFare) || Number(maxFare) <= 0)
@@ -140,11 +134,10 @@ searchForm.addEventListener("submit", function(event) {
         showMessage(
             "Max fare must be a positive whole number"
         );
-
         return;
     }
 
-    // Load trips using the entered filters
+    bookingConfirmationActive = false;
     loadTrips();
 
 });
@@ -165,10 +158,8 @@ loginForm.addEventListener("submit", function(event) {
         document.getElementById("password").value;
 
     loginUser(email, password)
-
         .then(data => {
 
-            // Store the authentication token
             localStorage.setItem(
                 "seatdesk_token",
                 data.access_token
@@ -177,11 +168,8 @@ loginForm.addEventListener("submit", function(event) {
             showMessage("Logged in as " + email);
 
         })
-
         .catch(error => {
-
             showMessage(error.message);
-
         });
 
 });
@@ -191,50 +179,46 @@ loginForm.addEventListener("submit", function(event) {
 // 6. Book a Seat
 // =================================
 
-// Use event delegation: only one click listener
-// is attached to the trip-list container.
-
 tripList.addEventListener("click", function(event) {
 
-    // Ignore clicks that are not on Book Seat buttons
-    if (!event.target.classList.contains("book-btn")) {
+    const bookButton = event.target.closest(".book-btn");
+
+    if (!bookButton || !tripList.contains(bookButton)) {
         return;
     }
 
+    event.preventDefault();
+
     const tripId =
-        event.target.getAttribute("data-trip-id");
+        bookButton.getAttribute("data-trip-id");
 
     const token =
         localStorage.getItem("seatdesk_token");
 
-    // Check whether the passenger is logged in
     if (!token) {
         showMessage("Please log in first");
         return;
     }
 
-    // Send booking request
     createBooking(tripId, token)
-
         .then(data => {
 
-            showMessage(
+            const confirmation =
                 "Seat held: booking #" +
                 data.id +
                 ", INR " +
-                data.amount_inr
-            );
+                data.amount_inr;
 
-            // Refresh trips so available seats decrease.
-            // Preserve the booking confirmation message.
+            bookingConfirmationActive = true;
+
+            showMessage(confirmation);
+
+            // Refresh trip cards without replacing confirmation
             loadTrips(true);
 
         })
-
         .catch(error => {
-
             showMessage(error.message);
-
         });
 
 });
