@@ -4,39 +4,184 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SeatDesk - Bus Booking</title>
+
+    <title>SeatDesk | Your Journey Starts Here</title>
 
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- Navigation -->
     <nav class="navbar">
-        <div class="logo">SeatDesk</div>
-        <div class="nav-text">Intercity Bus Booking</div>
+        <a href="#" class="logo">
+            <span class="logo-icon">S</span>
+            <span>Seat<span class="logo-highlight">Desk</span></span>
+        </a>
+
+        <div class="nav-links">
+            <a href="#" class="active">Home</a>
+            <a href="#search-section">Find Buses</a>
+            <a href="#trips-section">Available Trips</a>
+        </div>
+
+        <a href="#login-section" class="nav-login">
+            Passenger Login <span>→</span>
+        </a>
     </nav>
 
-    <main class="container">
+    <main>
 
-        <!-- Login Section -->
-        <section class="login-section">
-            <h2>Passenger Login</h2>
+        <!-- Hero Section -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="hero-tag">
+                    <span class="live-dot"></span>
+                    YOUR JOURNEY, YOUR WAY
+                </div>
+
+                <h1>
+                    Travel more.<br>
+                    <span>Worry less.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover comfortable bus journeys, explore new
+                    destinations and book your next trip with ease.
+                </p>
+
+                <div class="hero-features">
+                    <span>✓ Easy booking</span>
+                    <span>✓ Comfortable journeys</span>
+                    <span>✓ Trusted operators</span>
+                </div>
+
+            </div>
+
+
+
+            <div class="hero-decoration">
+                <div class="bus-scene">
+                    <div class="scene-glow"></div>
+                    <div class="scene-sun"></div>
+                    <div class="scene-hill hill-back"></div>
+                    <div class="scene-hill hill-front"></div>
+                    <div class="road">
+                        <div class="road-center-line"></div>
+                    </div>
+
+                    <div class="moving-bus">
+                        <div class="bus-window"></div>
+                        <div class="bus-window second-window"></div>
+                        <div class="bus-front-window"></div>
+                        <div class="bus-headlight"></div>
+                        <div class="bus-wheel wheel-left"></div>
+                        <div class="bus-wheel wheel-right"></div>
+                    </div>
+                </div>
+
+                <div class="travel-card">
+                    <span class="travel-card-icon">✦</span>
+                    <div>
+                        <strong>Ready for your next trip?</strong>
+                        <small>Your next destination awaits.</small>
+                    </div>
+                </div>
+            </div>
+
+
+
+        </section>
+
+
+        <!-- Search Section -->
+        <section class="search-section" id="search-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="eyebrow">PLAN YOUR JOURNEY</span>
+                    <h2>Where would you like to go?</h2>
+                    <p>Find a bus that fits your journey and budget.</p>
+                </div>
+
+                <span class="search-icon">↗</span>
+            </div>
+
+            <form id="search-form">
+
+                <div class="form-group">
+                    <label for="origin">FROM</label>
+                    <div class="input-wrap">
+                        <span class="field-icon">⌖</span>
+                        <input
+                            type="text"
+                            id="origin"
+                            placeholder="Departure city"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="destination">TO</label>
+                    <div class="input-wrap">
+                        <span class="field-icon">◎</span>
+                        <input
+                            type="text"
+                            id="destination"
+                            placeholder="Destination city"
+                        >
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="max-fare">MAXIMUM FARE</label>
+                    <div class="input-wrap">
+                        <span class="field-icon">₹</span>
+                        <input
+                            type="text"
+                            id="max-fare"
+                            placeholder="Your budget"
+                        >
+                    </div>
+                </div>
+
+                <button type="submit" class="search-button">
+                    Search Buses <span>→</span>
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <!-- Passenger Login -->
+        <section class="login-section" id="login-section">
+
+            <div class="login-intro">
+                <div class="login-icon">♙</div>
+                <div>
+                    <span class="eyebrow">WELCOME ABOARD</span>
+                    <h2>Passenger Login</h2>
+                    <p>Sign in to reserve your seat.</p>
+                </div>
+            </div>
 
             <form id="login-form">
 
                 <div class="form-group">
-                    <label for="email">Email</label>
+                    <label for="email">EMAIL ADDRESS</label>
                     <input
                         type="email"
                         id="email"
-                        placeholder="Enter your email"
+                        placeholder="you@example.com"
                         required
                     >
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Password</label>
+                    <label for="password">PASSWORD</label>
                     <input
                         type="password"
                         id="password"
@@ -45,55 +190,34 @@
                     >
                 </div>
 
-                <button type="submit">Login</button>
+                <button type="submit" class="login-button">
+                    Login <span>→</span>
+                </button>
 
             </form>
+
         </section>
 
-        <!-- Trip Search Section -->
-        <section class="search-section">
-            <h2>Find Your Bus</h2>
-
-            <form id="search-form">
-
-                <div class="form-group">
-                    <label for="origin">From</label>
-                    <input
-                        type="text"
-                        id="origin"
-                        placeholder="Enter origin"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="destination">To</label>
-                    <input
-                        type="text"
-                        id="destination"
-                        placeholder="Enter destination"
-                    >
-                </div>
-
-                <div class="form-group">
-                    <label for="max-fare">Maximum Fare (INR)</label>
-                    <input
-                        type="text"
-                        id="max-fare"
-                        placeholder="Enter maximum fare"
-                    >
-                </div>
-
-                <button type="submit">Search Buses</button>
-
-            </form>
-        </section>
 
         <!-- Feedback Message -->
-        <p id="message"></p>
+        <div class="message-wrapper" aria-live="polite">
+            <span class="message-symbol">●</span>
+            <p id="message"></p>
+        </div>
+
 
         <!-- Available Trips -->
-        <section class="trips-section">
-            <h2>Available Trips</h2>
+        <section class="trips-section" id="trips-section">
+
+            <div class="trips-heading">
+                <div>
+                    <span class="eyebrow">EXPLORE YOUR OPTIONS</span>
+                    <h2>Available Trips</h2>
+                    <p>Choose your route and get ready to travel.</p>
+                </div>
+
+                <span class="trip-heading-icon">✦</span>
+            </div>
 
             <div id="trip-list"></div>
 
@@ -101,7 +225,16 @@
 
     </main>
 
-    <!-- JavaScript Files -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <a href="#" class="footer-logo">Seat<span>Desk</span></a>
+        <p>Making every journey a little more comfortable.</p>
+        <small>© 2026 SeatDesk. All rights reserved.</small>
+    </footer>
+
+
+    <!-- JavaScript -->
     <script src="js/api.js"></script>
     <script src="js/app.js"></script>
 
