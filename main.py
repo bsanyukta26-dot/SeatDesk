@@ -45,7 +45,9 @@ app = FastAPI (title="SeatDesk API")
 ## Allow exactly the frontend origin required by the assignment.
 app.add_middleware(
     CORSMiddleware,
-    allow_origins = ["http://localhost:5500"],
+    allow_origins = [
+    "http://localhost:5500",
+    "https://seatdesk-web-cd9p.vercel.app",],
     allow_credentials = True,
     allow_methods = ["*"],
     allow_headers = ["*"],
