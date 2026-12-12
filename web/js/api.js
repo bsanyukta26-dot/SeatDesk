@@ -13,7 +13,6 @@ const API_BASE_URL = "http://127.0.0.1:8000";
 
 function handleResponse(response) {
     return response.json().then(data => {
-
         if (!response.ok) {
             const error = new Error(
                 typeof data.detail === "string"
@@ -28,7 +27,6 @@ function handleResponse(response) {
         return data;
     });
 }
-
 
 // =================================
 // 2. Fetch Available Trips
@@ -91,7 +89,7 @@ function fetchTrips(filters = {}) {
         .catch(error => {
 
             if (error.status === undefined) {
-                throw new Error("Could not reach SeatDesk.");
+                throw new Error("Could not reach SeatDesk");
             }
 
             throw error;
